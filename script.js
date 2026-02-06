@@ -41,6 +41,18 @@ function atualizarDataHora() {
     if(elemento) elemento.textContent = dataHoraFormatada;
 }
 
+function getDataHoraFormatada() {
+    const agora = new Date();
+    const diasSemana = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    const diaSemana = diasSemana[agora.getDay()];
+    const dia = agora.getDate();
+    const mes = meses[agora.getMonth()];
+    const ano = agora.getFullYear();
+    const hora = agora.toLocaleTimeString('pt-BR');
+    return `${diaSemana}, ${dia} de ${mes} de ${ano} - ${hora}`;
+}
+
 function abrirModalEleitores() {
     const modal = document.getElementById('modal-eleitores');
     const corpo = document.getElementById('corpo-tabela-eleitores');
@@ -88,6 +100,8 @@ function logoutFiscal(){ sessionStorage.removeItem('fiscalAtivo'); location.relo
 
 function imprimir(tipo) {
     document.getElementById('print-data-hora').textContent = '';
+    const titulo = document.querySelector('#area-impressao h1');
+    titulo.innerHTML = `RELATÓRIO DE APURAÇÃO - CIPA UNIMED VITORIA 2026/2027<br>${getDataHoraFormatada()}`;
     let ranking = candidatos.map((c, i) => ({...c, qtd: votos.filter(v => v === i).length})).sort((a,b) => b.qtd - a.qtd);
     const corpoTabela = document.getElementById('print-tabela-corpo'); corpoTabela.innerHTML = "";
     ranking.forEach((c, i) => { corpoTabela.innerHTML += `<tr><td>${i+1}º</td><td>${c.nome}</td><td>${c.numero}</td><td>${c.qtd}</td></tr>`; });
@@ -246,7 +260,7 @@ function renderizarUrna(){
 function revisarVoto(idx){
     votoEscolhido = idx; const cx = document.getElementById('caixa-revisao');
     if(idx==='branco'){ votoEscolhido='B'; cx.innerHTML="<h2 style='font-size:40px;'>BRANCO</h2>"; } else if(idx==='nulo'){ votoEscolhido='N'; cx.innerHTML="<h2 style='font-size:40px;'>NULO</h2>"; }
-    else { const c = candidatos[idx]; cx.innerHTML=`<img src="${c.foto}" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--unimed-verde);"><br><b style='font-size:24px;'>${c.nome}</b>`; }
+    else { const c = candidatos[idx]; cx.innerHTML=`<img src="${c.foto}" style="width:200px; height:200px; border-radius:50%; object-fit:cover; border:3px solid var(--unimed-verde);"><br><b style='font-size:24px;'>${c.nome}</b>`; }
     mostrar('tela-revisao');
 }
 function cancelarVotoEleitor() { localStorage.removeItem("liberado"); location.reload(); }
@@ -269,7 +283,7 @@ function imprimirComUnidade() {
         return;
     }
     document.getElementById('print-header-info').innerHTML = `<strong style="font-size: 18px;">Unidade: ${unidade}</strong>`;
-    document.getElementById('print-data-hora').textContent = new Date().toLocaleString('pt-BR');
+    document.getElementById('print-data-hora').textContent = '';
     imprimir(tipoImpressao);
     fecharModalUnidade();
 }
