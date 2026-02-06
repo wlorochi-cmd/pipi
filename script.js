@@ -3,12 +3,12 @@ let candidatos = JSON.parse(localStorage.getItem('candidatos')) || [];
 let votos = JSON.parse(localStorage.getItem('votos_data')) || [];
 let votantes = JSON.parse(localStorage.getItem('votantes')) || [];
 let fiscais = JSON.parse(localStorage.getItem('fiscais')) || {};
-let matriculaAtiva = "", votoEscolhido = null, fotoBase64 = "", acaoPendente = "";
+let matriculaAtiva = "", votoEscolhido = null, fotoBase64 = "", acaoPendente = "", tipoImpressao = "";
 
 function iniciarSistema(){
     const p = new URLSearchParams(window.location.search);
     if(p.has('admin')){
-        if(sessionStorage.getItem('adminLogado')==='true'){ mostrar('tela-admin-res'); carregarResultados(); listarFiscais(); atualizarContadores(); }
+        if(sessionStorage.getItem('adminLogado')==='true'){ mostrar('tela-admin-res'); carregarResultados(); listarFiscais(); atualizarContadores(); atualizarDataHora(); setInterval(atualizarDataHora, 1000); }
         else mostrar('tela-login-admin');
     } else if(p.has('fiscal')) {
         mostrar('tela-login-fiscal');
@@ -25,6 +25,20 @@ function atualizarContadores() {
         document.getElementById('total-votaram-dash').textContent = jaVotaram;
         document.getElementById('total-restante-dash').textContent = total - jaVotaram;
     }
+}
+
+function atualizarDataHora() {
+    const agora = new Date();
+    const diasSemana = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    const diaSemana = diasSemana[agora.getDay()];
+    const dia = agora.getDate();
+    const mes = meses[agora.getMonth()];
+    const ano = agora.getFullYear();
+    const hora = agora.toLocaleTimeString('pt-BR');
+    const dataHoraFormatada = `${diaSemana}, ${dia} de ${mes} de ${ano} - ${hora}`;
+    const elemento = document.getElementById('data-hora-admin');
+    if(elemento) elemento.textContent = dataHoraFormatada;
 }
 
 function abrirModalEleitores() {
@@ -73,7 +87,7 @@ function autenticarFiscal(){
 function logoutFiscal(){ sessionStorage.removeItem('fiscalAtivo'); location.reload(); }
 
 function imprimir(tipo) {
-    document.getElementById('print-data-hora').textContent = '04, fevereiro de 2026';
+    document.getElementById('print-data-hora').textContent = '';
     let ranking = candidatos.map((c, i) => ({...c, qtd: votos.filter(v => v === i).length})).sort((a,b) => b.qtd - a.qtd);
     const corpoTabela = document.getElementById('print-tabela-corpo'); corpoTabela.innerHTML = "";
     ranking.forEach((c, i) => { corpoTabela.innerHTML += `<tr><td>${i+1}º</td><td>${c.nome}</td><td>${c.numero}</td><td>${c.qtd}</td></tr>`; });
@@ -209,6 +223,7 @@ function carregarResultados(){
     candidatos.forEach((c, i) => { grid.innerHTML += `<div class="card"><img src="${c.foto}"><b>${c.nome}</b><br>${votos.filter(v => v === i).length} Votos</div>`; });
 }
 
+
 function abrirModalSeguranca(tipo){ 
     acaoPendente = tipo; 
     document.getElementById('msg-seguranca').textContent = (tipo === 'tudo') ? "ATENÇÃO: Isso apagará TODOS os dados!" : "Isso apagará apenas os votos.";
@@ -236,3 +251,25 @@ function revisarVoto(idx){
 }
 function cancelarVotoEleitor() { localStorage.removeItem("liberado"); location.reload(); }
 function mostrar(id) { document.querySelectorAll('section').forEach(s => s.style.display='none'); document.getElementById(id).style.display='flex'; }
+
+function abrirModalUnidade(tipo) {
+    tipoImpressao = tipo;
+    document.getElementById('modal-unidade').style.display = 'flex';
+}
+
+function fecharModalUnidade() {
+    document.getElementById('modal-unidade').style.display = 'none';
+    document.getElementById('unidade-input').value = '';
+}
+
+function imprimirComUnidade() {
+    const unidade = document.getElementById('unidade-input').value.trim();
+    if (!unidade) {
+        alert("Digite a unidade!");
+        return;
+    }
+    document.getElementById('print-header-info').innerHTML = `<strong style="font-size: 18px;">Unidade: ${unidade}</strong>`;
+    document.getElementById('print-data-hora').textContent = new Date().toLocaleString('pt-BR');
+    imprimir(tipoImpressao);
+    fecharModalUnidade();
+}

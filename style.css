@@ -49,7 +49,7 @@ button { border:none; border-radius:12px; cursor:pointer; font-weight:bold; padd
 @media print {
     body { background: white !important; overflow: visible !important; height: auto !important; }
     .no-print, .header, section, button, .modal { display: none !important; }
-    #area-impressao { display: block !important; width: 100%; }
+    #area-impressao { display: flex !important; flex-direction: column; width: 100%; min-height: 100vh; }
     .print-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
     .print-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
     .print-card { border: 1px solid #ccc; padding: 10px; text-align: center; border-radius: 10px; }
@@ -57,8 +57,23 @@ button { border:none; border-radius:12px; cursor:pointer; font-weight:bold; padd
     .print-table { width: 100%; border-collapse: collapse; margin-top: 20px; display: none; }
     .print-table th, .print-table td { border: 1px solid black; padding: 8px; text-align: center; }
     .print-footer-info { margin-top: 30px; text-align: center; font-weight: bold; font-size: 14px; }
-    .print-signatures { margin-top: 40px; display: flex; justify-content: space-between; }
+    .print-signatures { margin-top: auto; display: flex; justify-content: space-between; }
     .sig-box { border-top: 1px solid #000; width: 30%; text-align: center; font-size: 11px; padding-top: 5px; }
-    body.modo-tabela .print-table { display: table !important; }
-    body.modo-tabela .print-grid { display: none !important; }
+body.modo-tabela .print-table { display: table !important; }
+body.modo-tabela .print-grid { display: none !important; }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--unimed-verde);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto 0;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

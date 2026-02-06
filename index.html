@@ -25,9 +25,8 @@
 <div id="area-impressao">
     <div class="print-header">
         <img src="unimed_vitoria_logo.png" style="width: 140px;">
-        <h1 style="font-size: 20px;">RELATÓRIO DE APURAÇÃO - CIPA UNIMED VITORIA 2026/2027</h1>
-        <h2 style="font-size: 16px;">Hospital HU</h2>
-        <p style="font-size: 14px; margin-top: 10px;">Unimed Vitória, 04, fevereiro de 2026</p>
+    <h1 style="font-size: 20px;">RELATÓRIO DE APURAÇÃO - CIPA UNIMED VITORIA 2026/2027</h1>
+    <p id="print-header-info" style="font-size: 14px; margin-top: 10px;"></p>
     </div>
     <div id="print-visual" class="print-grid"></div>
     <table id="print-tabela" class="print-table">
@@ -37,13 +36,13 @@
     <div style="margin-top:20px; border-top:2px solid #000; padding-top:10px;">
         <p>Brancos: <strong id="p-bra">0</strong> | Nulos: <strong id="p-nul">0</strong> | Total: <strong id="p-total">0</strong></p>
     </div>
-    <div class="print-footer-info">Unimed Vitória, <span id="print-data-hora"></span></div>
+    <div class="print-footer-info"><span id="print-data-hora"></span></div>
     <div class="print-signatures">
         <div class="sig-box">Fiscal 01</div><div class="sig-box">Fiscal 02</div><div class="sig-box">Presidente da Mesa</div>
     </div>
 </div>
 
-<section id="tela-aguarde" style="display:flex;"><div class="painel-central"><h1>CIPA UNIMED VITORIA</h1><p>Unimed Vitória, 04, fevereiro de 2026</p><p>Aguardando liberação do fiscal...</p></div></section>
+<section id="tela-aguarde" style="display:flex;"><div class="painel-central"><h1>CIPA UNIMED VITORIA</h1><p>Unimed Vitoria-HDMU</p><p>Aguardando liberação do fiscal...</p><div class="spinner"></div></div></section>
 
 <section id="tela-login-fiscal">
     <div class="painel-central">
@@ -72,6 +71,7 @@
 <section id="tela-admin-res">
     <div style="width:100%; max-width:1000px; background:white; padding:20px; border-radius:20px; overflow-y: auto;">
         <h1>Painel Administrativo</h1>
+        <div id="data-hora-admin" style="text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 20px;"></div>
         
         <div class="dashboard-stats">
             <div class="stat-box">
@@ -94,8 +94,8 @@
             <button class="btn-sec" onclick="abrirModalFiscais()">Gerenciar Fiscais</button>
             <button class="btn-sec" style="background:var(--unimed-verde)" onclick="document.getElementById('input-csv').click()">Importar CSV</button>
             <button class="btn-sec" style="background:#8e44ad" onclick="abrirModalEleitores()">Ver Lista Importada</button>
-            <button class="btn-confirm" style="background:#000" onclick="imprimir('tabela')">ATA TABELA</button>
-            <button class="btn-sec" style="background:var(--unimed-azul)" onclick="imprimir('fotos')">RELATÓRIO FOTOS</button>
+            <button class="btn-confirm" style="background:#000" onclick="abrirModalUnidade('tabela')">ATA TABELA</button>
+            <button class="btn-sec" style="background:var(--unimed-azul)" onclick="abrirModalUnidade('fotos')">RELATÓRIO FOTOS</button>
             <button class="btn-confirm" style="background: #e67e22" onclick="exportarVotantes()">EXPORTAR VOTANTES</button>
             <button class="btn-cancel" onclick="abrirModalSeguranca('votos')">LIMPAR VOTOS</button>
             <button class="btn-cancel" style="background:#000; color:yellow;" onclick="abrirModalSeguranca('tudo')">ZERAR SISTEMA</button>
@@ -149,6 +149,15 @@
 
 <div id="modal-seguranca" class="modal"><div class="painel-central"><h2>Segurança</h2><p id="msg-seguranca" style="color:red; font-size:12px; margin-bottom:10px;"></p><input type="password" id="senha-seguranca" placeholder="Senha Admin"><button class="btn-confirm" onclick="confirmarAcaoSeguranca()">CONFIRMAR</button><button class="btn-cancel" onclick="fecharModalSeguranca()">CANCELAR</button></div></div>
 
+<div id="modal-unidade" class="modal">
+    <div class="painel-central">
+        <h2>Digite a Unidade</h2>
+        <input type="text" id="unidade-input" placeholder="Digite a Unidade" style="padding: 10px; border-radius: 10px; border: 2px solid var(--unimed-verde); width: 100%; margin-bottom: 15px;">
+        <button class="btn-confirm" onclick="imprimirComUnidade()">IMPRIMIR</button>
+        <button class="btn-cancel" onclick="fecharModalUnidade()">CANCELAR</button>
+    </div>
+</div>
+
 <section id="tela-entrada-confirm"><div class="painel-central"><h1>Confirmar</h1><p id="nome-eleitor-entrada" style="font-size:20px; font-weight:bold;"></p><button class="btn-confirm" onclick="irParaVotacao()">CONFIRMAR</button><button class="btn-cancel" onclick="cancelarVotoEleitor()">NÃO SOU EU</button></div></section>
 <section id="tela-votacao">
     <h2 style="color: var(--unimed-verde); margin-bottom: 10px;">Escolha seu Candidato:</h2>
@@ -160,6 +169,5 @@
 </section>
 <section id="tela-revisao"><div class="painel-central"><h1>Revisão</h1><div id="caixa-revisao"></div><button class="btn-confirm" onclick="registrarVoto()">CONFIRMAR</button><button class="btn-cancel" onclick="mostrar('tela-votacao')">CORRIGIR</button></div></section>
 
-</body>
-</html>
+</bod</html>
 
